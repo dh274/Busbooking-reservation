@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  bus-reservation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bus-reservation-app
+    ports:
+      - "8082:8082"
+    environment:
+      - JAVA_OPTS=-Xmx512m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "sh -c 'exec 3<>/dev/tcp/localhost/8082' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+
